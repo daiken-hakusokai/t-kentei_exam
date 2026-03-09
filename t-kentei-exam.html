@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T検定® 公式試験問題</title>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700;800&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0d1b3e;
+  --navy-mid: #162550;
+  --gold: #b8962e;
+  --gold-light: #d4af55;
+  --gold-pale: #f5edcf;
+  --cream: #f8f3ea;
+  --red: #8b1a1a;
+  --green: #1a5c2e;
+  --text: #1a1a2e;
+  --text-mid: #3a3a5c;
+  --border: rgba(184,150,46,0.3);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background: var(--navy);
+  color: var(--text);
+  font-family: 'Noto Sans JP', sans-serif;
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+header {
+  background: rgba(13,27,62,0.98);
+  border-bottom: 1px solid var(--gold);
+  padding: 14px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-logo {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--gold-light);
+  letter-spacing: 5px;
+}
+.header-logo sup { font-size: 12px; color: var(--gold); }
+.header-status {
+  font-size: 11px;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 2px;
+  font-family: 'Noto Serif JP', serif;
+}
+
+/* ── SCREENS ── */
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* ── GRADE SELECT ── */
+#gradeSelect {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 60px 20px;
+}
+.gs-eyebrow {
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: var(--gold);
+  font-family: 'Noto Serif JP', serif;
+  margin-bottom: 10px;
+}
+.gs-title {
+  text-align: center;
+  font-family: 'Shippori Mincho', serif;
+  font-size: 34px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 8px;
+  margin-bottom: 8px;
+}
+.gs-sub {
+  text-align: center;
+  font-size: 12px;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 2px;
+  font-family: 'Noto Serif JP', serif;
+  margin-bottom: 48px;
+}
+.gs-rule {
+  width: 60px;
+  height: 1px;
+  background: var(--gold);
+  margin: 0 auto 48px;
+}
+.grade-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.grade-select-card {
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.04);
+  padding: 28px 20px;
+  cursor: pointer;
+  transition: all 0.25s;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+.grade-select-card::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform 0.3s;
+}
+.grade-select-card:hover {
+  border-color: var(--gold);
+  background: rgba(184,150,46,0.08);
+  transform: translateY(-3px);
+}
+.grade-select-card:hover::before { transform: scaleX(1); }
+.gsc-level {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 42px;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.gsc-unit { font-size: 14px; color: var(--gold); letter-spacing: 2px; }
+.gsc-name {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.75);
+  margin: 12px 0 6px;
+  letter-spacing: 1px;
+}
+.gsc-info {
+  font-size: 10px;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 1px;
+  line-height: 1.8;
+}
+.gsc-q-count {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 1px;
+}
+.grade-select-card.sp {
+  border-color: rgba(184,150,46,0.5);
+  grid-column: span 1;
+}
+.grade-select-card.sp .gsc-level { color: var(--gold); }
+
+.sp-card-full {
+  border: 1px solid rgba(184,150,46,0.4);
+  background: rgba(184,150,46,0.06);
+  padding: 20px 28px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.25s;
+  font-family: 'Shippori Mincho', serif;
+  color: rgba(255,255,255,0.4);
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+.sp-card-full:hover { background: rgba(184,150,46,0.12); color: var(--gold-light); }
+
+/* ── EXAM SCREEN ── */
+#examScreen {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 40px 20px 80px;
+}
+
+.exam-header {
+  margin-bottom: 36px;
+}
+.exam-grade-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--gold);
+  padding: 6px 20px;
+  margin-bottom: 16px;
+}
+.exam-grade-badge .grade-num {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--gold);
+}
+.exam-grade-badge .grade-name {
+  font-size: 13px;
+  color: rgba(255,255,255,0.6);
+  font-family: 'Noto Serif JP', serif;
+  letter-spacing: 1px;
+}
+
+.progress-bar-wrap {
+  background: rgba(255,255,255,0.08);
+  height: 4px;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+.progress-bar {
+  height: 100%;
+  background: var(--gold);
+  transition: width 0.4s ease;
+}
+.progress-text {
+  font-size: 11px;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 2px;
+  font-family: 'Noto Serif JP', serif;
+}
+
+/* Timer */
+.timer-wrap {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 24px;
+}
+.timer {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 28px;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 3px;
+  tabular-nums: true;
+}
+.timer.warning { color: var(--red); animation: pulse 1s infinite; }
+
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+
+/* Question card */
+.q-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  padding: 36px;
+  margin-bottom: 20px;
+  transition: border-color 0.2s;
+}
+.q-card.answered { border-color: rgba(184,150,46,0.6); }
+
+.q-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.q-num {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 13px;
+  color: var(--gold);
+  letter-spacing: 2px;
+  border: 1px solid var(--gold);
+  padding: 3px 10px;
+}
+.q-type-badge {
+  font-size: 10px;
+  color: rgba(255,255,255,0.3);
+  background: rgba(255,255,255,0.06);
+  padding: 3px 10px;
+  letter-spacing: 2px;
+  font-family: 'Noto Serif JP', serif;
+}
+.q-points {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 1px;
+}
+
+.q-text {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 16px;
+  color: #fff;
+  line-height: 1.9;
+  margin-bottom: 24px;
+  letter-spacing: 0.5px;
+}
+.q-note {
+  font-size: 11px;
+  color: rgba(255,255,255,0.3);
+  font-style: italic;
+  margin-top: -16px;
+  margin-bottom: 16px;
+  letter-spacing: 1px;
+}
+
+/* Choices */
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 14px 18px;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: rgba(255,255,255,0.02);
+}
+.choice:hover { border-color: var(--gold); background: rgba(184,150,46,0.07); }
+.choice.selected { border-color: var(--gold); background: rgba(184,150,46,0.15); }
+.choice.correct { border-color: #4caf50; background: rgba(76,175,80,0.12); }
+.choice.wrong { border-color: #f44336; background: rgba(244,67,54,0.1); }
+.choice-marker {
+  width: 24px;
+  height: 24px;
+  border: 1px solid rgba(255,255,255,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Shippori Mincho', serif;
+  font-size: 12px;
+  color: rgba(255,255,255,0.5);
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+.choice.selected .choice-marker { border-color: var(--gold); color: var(--gold); background: rgba(184,150,46,0.2); }
+.choice.correct .choice-marker { border-color: #4caf50; color: #4caf50; background: rgba(76,175,80,0.2); }
+.choice.wrong .choice-marker { border-color: #f44336; color: #f44336; }
+.choice-text {
+  font-size: 14px;
+  color: rgba(255,255,255,0.75);
+  line-height: 1.7;
+  font-family: 'Noto Serif JP', serif;
+  padding-top: 2px;
+}
+
+/* Textarea */
+.text-answer {
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.12);
+  padding: 16px;
+  color: #fff;
+  font-size: 14px;
+  font-family: 'Noto Serif JP', serif;
+  outline: none;
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.9;
+  letter-spacing: 0.5px;
+  transition: border-color 0.2s;
+}
+.text-answer:focus { border-color: var(--gold); }
+.text-answer::placeholder { color: rgba(255,255,255,0.2); }
+.char-count {
+  text-align: right;
+  font-size: 10px;
+  color: rgba(255,255,255,0.25);
+  margin-top: 6px;
+  letter-spacing: 1px;
+}
+
+/* Situation card (実技) */
+.situation-card {
+  border: 1px dashed rgba(184,150,46,0.4);
+  padding: 20px;
+  margin-bottom: 20px;
+  background: rgba(184,150,46,0.05);
+  font-family: 'Noto Serif JP', serif;
+  font-size: 13px;
+  color: rgba(255,255,255,0.55);
+  line-height: 2;
+}
+.situation-label {
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+  font-family: 'Shippori Mincho', serif;
+}
+
+/* Explanation */
+.explanation {
+  display: none;
+  margin-top: 16px;
+  padding: 14px 18px;
+  background: rgba(184,150,46,0.08);
+  border-left: 3px solid var(--gold);
+  font-size: 12.5px;
+  color: rgba(255,255,255,0.6);
+  font-family: 'Noto Serif JP', serif;
+  line-height: 2;
+}
+.explanation.show { display: block; }
+
+/* Section divider */
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 40px 0 24px;
+}
+.sd-line { flex: 1; height: 1px; background: var(--border); }
+.sd-label {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 13px;
+  color: var(--gold);
+  letter-spacing: 4px;
+  white-space: nowrap;
+}
+
+/* Navigation */
+.nav-btns {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 36px;
+}
+.btn-nav {
+  padding: 14px 32px;
+  font-family: 'Shippori Mincho', serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-prev { background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.5); }
+.btn-prev:hover { background: rgba(255,255,255,0.12); color: #fff; }
+.btn-next { background: var(--gold); color: var(--navy); }
+.btn-next:hover { background: var(--gold-light); transform: translateY(-2px); }
+.btn-submit { background: var(--red); color: #fff; }
+.btn-submit:hover { background: #a52020; transform: translateY(-2px); }
+
+/* ── RESULT SCREEN ── */
+#resultScreen {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 60px 20px 80px;
+  text-align: center;
+}
+.result-stamp {
+  width: 140px;
+  height: 140px;
+  border: 3px solid var(--gold);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 32px;
+  position: relative;
+}
+.result-stamp::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  opacity: 0.4;
+}
+.stamp-result-text {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1;
+}
+.stamp-result-text.pass { color: var(--gold); }
+.stamp-result-text.fail { color: var(--red); }
+.stamp-grade {
+  font-size: 11px;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 2px;
+  margin-top: 4px;
+}
+
+.result-title {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 30px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 6px;
+  margin-bottom: 12px;
+}
+.result-subtitle { font-size: 13px; color: rgba(255,255,255,0.4); letter-spacing: 2px; font-family: 'Noto Serif JP', serif; margin-bottom: 36px; }
+
+.score-display {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.score-num {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 80px;
+  font-weight: 800;
+  color: var(--gold);
+  line-height: 1;
+}
+.score-denom {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 22px;
+  color: rgba(255,255,255,0.3);
+  margin-bottom: 14px;
+}
+
+.pass-line-label {
+  font-size: 11px;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 2px;
+  margin-bottom: 36px;
+}
+
+.result-message {
+  border: 1px solid var(--border);
+  padding: 28px 36px;
+  background: rgba(255,255,255,0.03);
+  font-family: 'Noto Serif JP', serif;
+  font-size: 14px;
+  color: rgba(255,255,255,0.65);
+  line-height: 2.4;
+  letter-spacing: 0.5px;
+  margin-bottom: 28px;
+  text-align: left;
+}
+.result-message strong { color: var(--gold-light); }
+
+.answer-review {
+  text-align: left;
+  margin-bottom: 36px;
+}
+.review-title {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 16px;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 4px;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.review-item {
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.review-icon { font-size: 16px; flex-shrink: 0; width: 20px; }
+.review-q { font-size: 12.5px; color: rgba(255,255,255,0.55); line-height: 1.8; flex: 1; font-family: 'Noto Serif JP', serif; }
+.review-score { font-size: 12px; color: var(--gold); flex-shrink: 0; font-family: 'Shippori Mincho', serif; }
+
+.result-btns {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.btn-retry {
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  padding: 14px 32px;
+  background: transparent;
+  font-family: 'Shippori Mincho', serif;
+  font-size: 15px;
+  letter-spacing: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-retry:hover { background: rgba(184,150,46,0.15); }
+.btn-print {
+  background: var(--navy);
+  color: var(--gold-light);
+  border: 1px solid var(--border);
+  padding: 14px 32px;
+  font-family: 'Shippori Mincho', serif;
+  font-size: 15px;
+  letter-spacing: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-print:hover { background: rgba(255,255,255,0.06); }
+
+/* Print certificate */
+@media print {
+  body { background: #fff !important; }
+  header, #gradeSelect, #examScreen, .result-btns { display: none !important; }
+  #resultScreen { display: block !important; }
+  .result-stamp { border-color: #b8962e; }
+  .score-num { color: #b8962e; }
+  .result-message { border-color: #b8962e; color: #333; }
+  .result-title { color: #000; }
+  .result-subtitle { color: #555; }
+  .stamp-grade { color: #555; }
+  .score-denom { color: #999; }
+  .pass-line-label { color: #999; }
+  .review-q { color: #444; }
+  .review-title { color: #333; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-logo">T 検 定<sup>®</sup></div>
+  <div class="header-status" id="headerStatus">公式試験問題　受験システム</div>
+</header>
+
+<!-- GRADE SELECT -->
+<div id="gradeSelect" class="screen active">
+  <div class="gs-eyebrow">Official Examination System</div>
+  <div class="gs-title">受験級を選択</div>
+  <div class="gs-rule"></div>
+  <div class="gs-sub">あなたの推し力に見合った級を選んでください</div>
+
+  <div class="grade-grid">
+    <div class="grade-select-card" onclick="startExam(5)">
+      <div class="gsc-q-count">問題数：8問</div>
+      <div class="gsc-level">5</div>
+      <div class="gsc-unit">級</div>
+      <div class="gsc-name">「出会いたて」</div>
+      <div class="gsc-info">選択式のみ<br>合格ライン：60点</div>
+    </div>
+    <div class="grade-select-card" onclick="startExam(4)">
+      <div class="gsc-q-count">問題数：10問</div>
+      <div class="gsc-level">4</div>
+      <div class="gsc-unit">級</div>
+      <div class="gsc-name">「いいね民」</div>
+      <div class="gsc-info">選択式＋記述式<br>合格ライン：60点</div>
+    </div>
+    <div class="grade-select-card" onclick="startExam(3)">
+      <div class="gsc-q-count">問題数：12問</div>
+      <div class="gsc-level">3</div>
+      <div class="gsc-unit">級</div>
+      <div class="gsc-name">「観察眼保持者」</div>
+      <div class="gsc-info">選択式＋記述式＋実技<br>合格ライン：65点</div>
+    </div>
+    <div class="grade-select-card" onclick="startExam(2)">
+      <div class="gsc-q-count">問題数：12問</div>
+      <div class="gsc-level">2</div>
+      <div class="gsc-unit">級</div>
+      <div class="gsc-name">「ヘアー鑑定士」</div>
+      <div class="gsc-info">選択式＋記述式＋実技<br>合格ライン：70点</div>
+    </div>
+    <div class="grade-select-card" onclick="startExam(1)">
+      <div class="gsc-q-count">問題数：14問</div>
+      <div class="gsc-level">1</div>
+      <div class="gsc-unit">級</div>
+      <div class="gsc-name">「T研究者」</div>
+      <div class="gsc-info">全形式＋論述<br>合格ライン：70点</div>
+    </div>
+    <div class="grade-select-card sp" onclick="startExam(0)">
+      <div class="gsc-q-count">問題数：5問</div>
+      <div class="gsc-level">特</div>
+      <div class="gsc-unit">級</div>
+      <div class="gsc-name">「T総本山」</div>
+      <div class="gsc-info">Tさん本人のみ<br>合格率：100%</div>
+    </div>
+  </div>
+</div>
+
+<!-- EXAM -->
+<div id="examScreen" class="screen">
+  <div class="exam-header">
+    <div class="exam-grade-badge">
+      <span class="grade-num" id="examGradeNum">5</span><span style="font-size:16px;color:var(--gold);">級</span>
+      <span class="grade-name" id="examGradeName">出会いたて</span>
+    </div>
+    <div class="progress-bar-wrap"><div class="progress-bar" id="progressBar" style="width:0%"></div></div>
+    <div class="progress-text" id="progressText">0 / 0 問完了</div>
+  </div>
+  <div class="timer-wrap"><div class="timer" id="timerDisplay">90:00</div></div>
+  <div id="questionsContainer"></div>
+  <div class="nav-btns">
+    <button class="btn-nav btn-prev" id="btnBack" onclick="goBack()">← 戻る</button>
+    <button class="btn-nav btn-next" id="btnNext" onclick="goNext()">次の問題 →</button>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div id="resultScreen" class="screen">
+  <div class="result-stamp">
+    <div class="stamp-result-text" id="stampText">合格</div>
+    <div class="stamp-grade" id="stampGrade">T検定 5級</div>
+  </div>
+  <div class="result-title" id="resultTitle">合格おめでとうございます</div>
+  <div class="result-subtitle" id="resultSubtitle">あなたの愛情は本物です</div>
+  <div class="score-display">
+    <div class="score-num" id="scoreNum">0</div>
+    <div class="score-denom" id="scoreDenom">/ 100点</div>
+  </div>
+  <div class="pass-line-label" id="passLineLabel">合格ライン：60点</div>
+  <div class="result-message" id="resultMessage"></div>
+  <div class="answer-review" id="answerReview"></div>
+  <div class="result-btns">
+    <button class="btn-retry" onclick="goHome()">← 別の級を受験する</button>
+    <button class="btn-print" onclick="window.print()">🖨 合格証を印刷する</button>
+    <button class="btn-retry" onclick="retryExam()">もう一度挑戦する</button>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+// QUESTION BANK
+// ═══════════════════════════════════════════
+
+const examData = {
+
+  // ─ 5級 ─
+  5: {
+    name: '出会いたて',
+    time: 30,
+    passLine: 60,
+    questions: [
+      {
+        id: 1, type: 'choice', points: 10,
+        text: 'Tさんの髪型として正しいものはどれですか？',
+        choices: ['ベリーショート','ロング（腰まで）','ミドルロング','坊主'],
+        answer: 2,
+        explanation: 'Tさんのトレードマークは「ミドルロング」です。この検定の根幹をなす知識です。'
+      },
+      {
+        id: 2, type: 'choice', points: 10,
+        text: 'Tさんは現在何代ですか？',
+        choices: ['10代','20代','30代','40代'],
+        answer: 1,
+        explanation: 'Tさんは20代の女性です。若さと落ち着きが同居する黄金期。'
+      },
+      {
+        id: 3, type: 'choice', points: 10,
+        text: 'T検定®を主催している団体はどこですか？',
+        choices: ['文部科学省','T親衛隊検定委員会','日本推し協会','推し活振興センター'],
+        answer: 1,
+        explanation: '正解はT親衛隊検定委員会です。公益財団法人T普及振興機構が公式認定しています。'
+      },
+      {
+        id: 4, type: 'choice', points: 10,
+        text: '5級「出会いたて」の受験資格として正しいものはどれですか？',
+        choices: ['Tさんを5年以上応援していること','Tさんのヘア専用フォルダを持っていること','顔と名前が一致すること','Tさんに直接会ったことがあること'],
+        answer: 2,
+        explanation: '5級は「顔と名前が一致する」だけでOK。気軽に受けてみてください。'
+      },
+      {
+        id: 5, type: 'choice', points: 10,
+        text: 'T検定の特級に受験資格があるのは誰ですか？',
+        choices: ['T検定1級合格者','Tさんのことが好きな全員','Tさん本人のみ','T検定委員会会員'],
+        answer: 2,
+        explanation: '特級の受験資格はTさん本人のみ。合格率は100%が保証されています。'
+      },
+      {
+        id: 6, type: 'choice', points: 10,
+        text: '試験中にTさんへの感動で涙が出てしまった場合の対応として正しいものはどれか？',
+        choices: ['即刻失格','減点なし・ハンカチ持参が望ましい','加点対象となる','試験官に申告後、退席する'],
+        answer: 1,
+        explanation: '涙は減点対象外。むしろ感受性の豊かさとして加点される場合もあります。ハンカチ推奨。'
+      },
+      {
+        id: 7, type: 'choice', points: 10,
+        text: 'T検定合格証として全級共通で授与されるものは何ですか？',
+        choices: ['金一封','Tさんとの記念写真','魂の満足感（非売品）','商品券'],
+        answer: 2,
+        explanation: '全級に共通する合格特典は「魂の満足感（非売品・譲渡不可）」です。プライスレス。'
+      },
+      {
+        id: 8, type: 'choice', points: 10,
+        text: '解答欄に「ただ好きです」とだけ記入した場合の扱いはどうなりますか？',
+        choices: ['満点扱い','審査対象外となる','特別賞を授与','半分の得点を付与'],
+        answer: 1,
+        explanation: '「ただ好きです」は審査対象外。愛情は認めますが、試験なので記述が必要です。'
+      },
+    ]
+  },
+
+  // ─ 4級 ─
+  4: {
+    name: 'いいね民',
+    time: 45,
+    passLine: 60,
+    questions: [
+      {
+        id: 1, type: 'choice', points: 8,
+        text: 'Tさんの投稿を見てとっさに口から出る言葉として最も自然なものはどれか？',
+        choices: ['なるほど','かわいい','興味深い','了解です'],
+        answer: 1,
+        explanation: '正解は「かわいい」。4級受験者であれば反射的に出るはずです。'
+      },
+      {
+        id: 2, type: 'choice', points: 8,
+        text: 'Tさんの投稿に「いいね」をする最適なタイミングはいつか？',
+        choices: ['3日後にまとめて','投稿を確認次第すぐ','週に1回まとめて','気が向いたとき'],
+        answer: 1,
+        explanation: '「いいね民」の名を冠する4級受験者は、投稿確認次第即時対応が基本です。'
+      },
+      {
+        id: 3, type: 'choice', points: 8,
+        text: 'Tさんのミドルロングを形容するのに最も適切な表現はどれか？',
+        choices: ['気にしたことがない','さらりと揺れる美しい髪','普通の長さ','特に印象はない'],
+        answer: 1,
+        explanation: 'ミドルロングは「さらりと揺れる」もの。4級ではこの詩的表現を習得済みであることが期待されます。'
+      },
+      {
+        id: 4, type: 'choice', points: 8,
+        text: '「Tさんがかわいい」という命題の真偽として正しいものはどれか？',
+        choices: ['真','偽','文脈による','検証中'],
+        answer: 0,
+        explanation: '「Tさんがかわいい」は公理。証明不要の自明な真です。'
+      },
+      {
+        id: 5, type: 'choice', points: 8,
+        text: 'Tさんが新しい写真を投稿したとき、あなたはどうするか？',
+        choices: ['スルーする','ダウンロードして保存し、フォルダに整理する','ちらっと見て忘れる','友人に転送だけする'],
+        answer: 1,
+        explanation: '4級レベルでは保存・整理は基本動作。ただしフォルダ管理が本格化するのは2級からです。'
+      },
+      {
+        id: 6, type: 'choice', points: 8,
+        text: 'Tさんに関する会話が始まったとき、あなたの反応として正しいものはどれか？',
+        choices: ['話題を変える','話が止まらなくなる（5分で切り上げる努力をする）','「よく知らない」と言う','相槌だけ打つ'],
+        answer: 1,
+        explanation: '4級は「話が止まらなくなる」レベル。1級になると1時間止まらなくなります。'
+      },
+      {
+        id: 7, type: 'text', points: 8, minChars: 20,
+        text: 'Tさんについて「かわいい」以外の言葉で表現してください。（20文字以上）',
+        placeholder: 'Tさんの魅力を言語化してください...',
+        explanation: '自由記述。採点は愛情の伝わり方・語彙の豊かさで判断します。'
+      },
+      {
+        id: 8, type: 'text', points: 8, minChars: 30,
+        text: '最近Tさんのことを考えたのはいつですか？また、その時何を考えましたか？（30文字以上）',
+        placeholder: '例：今朝起きた瞬間。Tさんは今何をしているだろうかと思った。',
+        explanation: '「最近」の定義は問いません。自然な回答を求めます。'
+      },
+      {
+        id: 9, type: 'choice', points: 8,
+        text: 'Tさんに会ったとき最初にするべき行動として最も適切なものはどれか？',
+        choices: ['全力ダッシュで近づく','さりげなく普通に接する','全無視する','泣き崩れる'],
+        answer: 1,
+        explanation: '愛情は行動で示すのではなく、礼儀と距離感で示すもの。T検定委員会の基本理念です。'
+      },
+      {
+        id: 10, type: 'choice', points: 8,
+        text: 'T検定4級「いいね民」合格後に得られる称号はどれですか？',
+        choices: ['Tさん観察眼公認バッジ（2級特典）','合格認定証（PDF）','T検定公認アンバサダー認定証（1級特典）','魂の満足感＋PDF証書'],
+        answer: 3,
+        explanation: '4級合格で得られるのは合格認定証（PDF）＋全級共通の魂の満足感です。'
+      },
+    ]
+  },
+
+  // ─ 3級 ─
+  3: {
+    name: '観察眼保持者',
+    time: 60,
+    passLine: 65,
+    questions: [
+      {
+        id: 1, type: 'choice', points: 7,
+        text: 'Tさんの私服に関して、3級受験者が答えられるべき最低種類数はいくつか？',
+        choices: ['1種類','3種類','10種類','全て'],
+        answer: 1,
+        explanation: '3級の受験資格「私服パターンを最低3種類答えられる方」が根拠です。'
+      },
+      {
+        id: 2, type: 'choice', points: 7,
+        text: '観察眼を磨く上で最も重要なことは何か？',
+        choices: ['記憶力の向上','愛情に基づいた注意深い観察の継続','写真のストック量','友人への情報共有'],
+        answer: 1,
+        explanation: '観察眼は愛情から生まれます。愛があるからこそ細部に気づく。'
+      },
+      {
+        id: 3, type: 'situation', points: 7,
+        situation: '【状況】あなたはTさんの最近の写真を眺めています。いつもと何かが違う気がする。',
+        text: 'この状況で「観察眼保持者」として最初にチェックすべきポイントはどれですか？',
+        choices: ['背景の壁紙','髪型・ヘアセットの変化','写真のフィルター種別','画角'],
+        answer: 1,
+        explanation: '観察眼保持者はまず髪型の変化に気づきます。ミドルロングの微細な変化を捉えること。'
+      },
+      {
+        id: 4, type: 'choice', points: 7,
+        text: 'Tさんが「機嫌が良い」ときのサインとして最も信頼できる判断基準はどれか？',
+        choices: ['天気が良い','Tさん独自の表情・仕草の変化','曜日','同席者の人数'],
+        answer: 1,
+        explanation: 'Tさんの機嫌は外部要因よりも、本人の固有のサインで読み取ります。観察眼の真髄。'
+      },
+      {
+        id: 5, type: 'choice', points: 7,
+        text: '3級「観察眼保持者」の合格ラインは何点か？',
+        choices: ['60点','65点','70点','80点'],
+        answer: 1,
+        explanation: '3級の合格ラインは65点。4・5級より高い水準が求められます。'
+      },
+      {
+        id: 6, type: 'situation', points: 7,
+        situation: '【状況】Tさんから返信が来ました。文面は「了解です。」の一言。',
+        text: 'この返信からTさんの状態として最も可能性が高いと判断されるものはどれか？',
+        choices: ['非常に機嫌が悪い','忙しいが問題なし','悲しんでいる','特に何も読み取れない（返信内容が少なすぎる）'],
+        answer: 3,
+        explanation: '「了解です。」一文だけでは判断材料が少なすぎます。観察眼は過剰解釈を戒める知恵も含みます。'
+      },
+      {
+        id: 7, type: 'choice', points: 7,
+        text: '観察時間の目安として3級受験者に求められるのはどの程度か？',
+        choices: ['5時間以上','50時間以上','500時間以上','時間は関係ない'],
+        answer: 1,
+        explanation: '受験資格に「通算観察時間50時間以上が目安」とあります。愛情は時間に比例します。'
+      },
+      {
+        id: 8, type: 'text', points: 7, minChars: 40,
+        text: 'Tさんのことを「観察」する上で、あなたが大切にしていることを述べてください。（40文字以上）',
+        placeholder: '例：Tさんの自然な姿を尊重しながら、変化に気づけるよう記憶に留めています...',
+        explanation: '観察の姿勢と倫理観を問います。'
+      },
+      {
+        id: 9, type: 'choice', points: 7,
+        text: 'Tさんへの観察が「過剰」になっているサインとして最も正しいものはどれか？',
+        choices: ['Tさんのことを考える時間が増えた','Tさんのプライベートへの介入欲求が生じた','Tさんの笑顔が好きになった','Tさんの写真が増えた'],
+        answer: 1,
+        explanation: '観察は愛情の表現ですが、プライベートへの介入欲求は越えてはならない線です。T検定倫理規定より。'
+      },
+      {
+        id: 10, type: 'text', points: 7, minChars: 50,
+        text: 'Tさんの「最近の変化」についてあなたが気づいたことを具体的に記述してください。（50文字以上）',
+        placeholder: '例：ここ最近、Tさんの髪の毛がより自然なウェーブになっていて...',
+        explanation: '具体性と観察の精度を問います。'
+      },
+      {
+        id: 11, type: 'situation', points: 7,
+        situation: '【状況】Tさんが何かを食べている写真を投稿しました。表情は少し疲れているように見えます。',
+        text: 'あなたはどのように受け止めますか？最も適切な解釈はどれか？',
+        choices: ['Tさんは不幸だと判断する','お疲れのところ食事を楽しんでいるのだと捉える','すぐに心配メッセージを大量送信する','投稿を無視する'],
+        answer: 1,
+        explanation: '観察眼は状況を丁寧に解釈します。過度な心配や介入は観察眼保持者の姿勢ではありません。'
+      },
+      {
+        id: 12, type: 'choice', points: 7,
+        text: '3級合格後に得られる特典はどれか？',
+        choices: ['合格認定証（PDF）のみ','Tさん観察眼公認バッジ（2級特典）','合格認定証（PDF）＋魂の満足感','T検定公認アンバサダー認定証'],
+        answer: 2,
+        explanation: '3級合格で得られるのは合格認定証（PDF）と全級共通の魂の満足感です。'
+      },
+    ]
+  },
+
+  // ─ 2級 ─
+  2: {
+    name: 'ヘアー鑑定士',
+    time: 70,
+    passLine: 70,
+    questions: [
+      {
+        id: 1, type: 'choice', points: 7,
+        text: 'ミドルロングを定義する際、最も重要な要素はどれか？',
+        choices: ['色','長さと質感のバランス','スタイリスト名','ブランドシャンプー'],
+        answer: 1,
+        explanation: 'ミドルロングの本質は長さと質感のバランス。それが持ち主の魅力と調和して初めて完成します。'
+      },
+      {
+        id: 2, type: 'choice', points: 7,
+        text: '「今日は巻いている」と「ナチュラル」を見分ける際の決定的な判断ポイントはどれか？',
+        choices: ['写真のトリミング','毛先のカール・ウェーブの有無','背景の照明','撮影アングル'],
+        answer: 1,
+        explanation: 'ヘアー鑑定士の基本：毛先の形状変化がスタイリングの有無を示す最も信頼できる指標です。'
+      },
+      {
+        id: 3, type: 'situation', points: 7,
+        situation: '【鑑定課題】写真A：毛先が内側に丸く整っている。写真B：毛先が自然に落ちている。',
+        text: 'この二枚の写真の状態をそれぞれ正しく判定せよ。',
+        choices: ['A：ナチュラル　B：巻き有り','A：巻き有り　B：ナチュラル','両方ナチュラル','両方巻き有り'],
+        answer: 1,
+        explanation: '毛先が内側に丸く整っているA＝スタイリング有り（巻き）、自然に落ちているB＝ナチュラル。鑑定士必須知識。'
+      },
+      {
+        id: 4, type: 'choice', points: 7,
+        text: '2級受験の必要条件「Tさんヘア専用フォルダ」について正しい説明はどれか？',
+        choices: ['スマートフォンに存在するだけでよい','写真が整理・分類されていること','フォルダ名は「T」でなければならない','パスワードロックが必須'],
+        answer: 1,
+        explanation: '専用フォルダは存在するだけでなく、整理・分類されていることが鑑定士としての資質を示します。'
+      },
+      {
+        id: 5, type: 'choice', points: 7,
+        text: 'Tさんのミドルロングを「時系列で説明する」際、最低限含まれるべき要素はどれか？',
+        choices: ['日付と気温','ヘアスタイルの変遷と各時期の特徴','美容院の名前','季節と使用ヘアオイル'],
+        answer: 1,
+        explanation: '時系列説明の要点は「変遷」と「各時期の特徴」。ヘアー鑑定士は定点観測と記録が命です。'
+      },
+      {
+        id: 6, type: 'situation', points: 7,
+        situation: '【状況】Tさんが新しい投稿をしました。前回と比べ、明らかに髪のボリュームが変わっています。',
+        text: 'ヘアー鑑定士としての最初の行動はどれか？',
+        choices: ['すぐにSNSで「切った！？」と騒ぐ','前回の写真と見比べ、差分を静かに記録する','美容院に電話して確認する','気にしない'],
+        answer: 1,
+        explanation: '鑑定士は静かに、そして丁寧に記録します。騒がず、しかし見逃さない。それが2級の姿勢。'
+      },
+      {
+        id: 7, type: 'text', points: 7, minChars: 60,
+        text: 'Tさんのミドルロングの魅力を「ヘアー鑑定士」として論述してください。（60文字以上）',
+        placeholder: 'Tさんのミドルロングは...',
+        explanation: '鑑定士としての専門的な視点と、Tさんへの愛情の両立が評価されます。'
+      },
+      {
+        id: 8, type: 'text', points: 7, minChars: 80,
+        text: 'あなたのTさんヘア専用フォルダについて説明してください。フォルダ構成・写真数・整理方法など。（80文字以上）',
+        placeholder: '例：フォルダは年別・スタイル別に分類されており、現在○○枚が保存されています...',
+        explanation: '実際のフォルダ管理状況を問います。具体性が重要です。'
+      },
+      {
+        id: 9, type: 'choice', points: 7,
+        text: 'ヘアスタイルの変化に最も影響を与える季節的要因として正しいのはどれか？',
+        choices: ['春：切ることが多い','夏：まとめ髪・湿気対策が増える','冬：伸ばすことが多い','全季節共通で変わらない'],
+        answer: 1,
+        explanation: '夏は湿気・暑さからまとめ髪やヘアアレンジが増加。ヘアー鑑定士は季節要因も分析します。'
+      },
+      {
+        id: 10, type: 'choice', points: 7,
+        text: '2級合格後に得られる特典として正しいものはどれか？',
+        choices: ['合格認定証のみ','Tさん観察眼公認バッジ','T検定公認アンバサダー認定証','1級の受験資格（バッジなし）'],
+        answer: 1,
+        explanation: '2級合格の特典は「Tさん観察眼公認バッジ」の授与です。'
+      },
+      {
+        id: 11, type: 'situation', points: 7,
+        situation: '【上級鑑定課題】Tさんが3ヶ月前と現在で、同じ角度・同じ光の写真があります。違いを問われています。',
+        text: 'ヘアー鑑定士が注目すべき観察項目として最も網羅的なものはどれか？',
+        choices: ['毛先の長さのみ','全体のシルエット・毛量・毛先の状態・前髪の有無・表面のツヤ感','背景と服装','表情と写真の構図'],
+        answer: 1,
+        explanation: 'ヘアー鑑定の要素は複合的。シルエット・毛量・毛先・前髪・ツヤ感を総合的に判断します。'
+      },
+      {
+        id: 12, type: 'text', points: 7, minChars: 100,
+        text: '【論述】「ヘアー鑑定士」として、Tさんのミドルロングが持つ文化的・審美的意義について論じてください。（100文字以上）',
+        placeholder: 'Tさんのミドルロングは単なる髪型を超え...',
+        explanation: '最上位の記述問題。鑑定士としての見識と愛情の深さを問います。'
+      },
+    ]
+  },
+
+  // ─ 1級 ─
+  1: {
+    name: 'T研究者',
+    time: 90,
+    passLine: 70,
+    questions: [
+      {
+        id: 1, type: 'choice', points: 6,
+        text: 'T研究者として、Tさんを研究対象として捉える際に最も重要な倫理的前提はどれか？',
+        choices: ['研究成果を広く発信すること','研究対象（Tさん）の尊厳とプライバシーを最優先すること','データを多く集めること','研究を他者と共有すること'],
+        answer: 1,
+        explanation: '研究者の倫理：対象の尊厳とプライバシーの尊重が全ての前提。愛情は礼儀正しくあること。'
+      },
+      {
+        id: 2, type: 'choice', points: 6,
+        text: 'Tさんの「口癖」を研究する上で最も有効な方法論はどれか？',
+        choices: ['一度の観察で結論を出す','長期的な観察と記録の蓄積による帰納的分析','他者の証言のみに頼る','インターネット検索'],
+        answer: 1,
+        explanation: '口癖の研究には長期観察と帰納的分析が不可欠。一度の観察で結論を出すのは研究者として失格。'
+      },
+      {
+        id: 3, type: 'choice', points: 6,
+        text: '1級「T研究者」の論述試験における最低字数はいくつか？',
+        choices: ['200字','500字','800字','2000字'],
+        answer: 2,
+        explanation: '1級の論述試験は800字以上。研究者としての言語化能力が問われます。'
+      },
+      {
+        id: 4, type: 'situation', points: 6,
+        situation: '【研究状況】あなたはTさんの笑い方に3つのパターンがあることを発見しました。それぞれ異なる感情状態と対応しているようです。',
+        text: 'この発見を「T研究」として適切に処理する方法はどれか？',
+        choices: ['すぐにSNSで発表する','仮説として記録し、追加観察で検証する','Tさんに直接確認する','Tさんの友人に取材する'],
+        answer: 1,
+        explanation: '仮説は検証によって初めて知見となります。T研究者は科学的プロセスを遵守します。'
+      },
+      {
+        id: 5, type: 'choice', points: 6,
+        text: 'Tさんの「無意識の仕草」を研究対象とするとき、最も注意すべき点はどれか？',
+        choices: ['仕草の頻度を数えること','観察が過剰干渉にならないよう節度を保つこと','仕草の動画を撮影すること','仕草の原因を解明すること'],
+        answer: 1,
+        explanation: '無意識の仕草は本人も気づいていない場合がある。だからこそ最大の節度と配慮が求められます。'
+      },
+      {
+        id: 6, type: 'choice', points: 6,
+        text: 'T研究者として「Tさんのことを1時間語れる」条件として最も適切なものはどれか？',
+        choices: ['暗記した情報を羅列できること','愛情に裏打ちされた知見と分析が蓄積されていること','話すスピードが速いこと','Tさんとの接点が多いこと'],
+        answer: 1,
+        explanation: '1時間語れるとは、量ではなく深さの問題。愛情と知見の組み合わせが生み出す言葉は尽きません。'
+      },
+      {
+        id: 7, type: 'text', points: 6, minChars: 80,
+        text: 'Tさんの笑い方の特徴を「研究者」として客観的に記述してください。（80文字以上）',
+        placeholder: 'Tさんの笑い方を観察すると...',
+        explanation: '主観と客観を適切にバランスさせた記述が評価されます。'
+      },
+      {
+        id: 8, type: 'text', points: 6, minChars: 100,
+        text: 'Tさんの「口癖」について、あなたが把握している事例と、それが生まれる文脈について論述してください。（100文字以上）',
+        placeholder: '例：Tさんは○○という場面で「△△」という表現を使う傾向がある...',
+        explanation: '口癖は文脈と一体で意味を持ちます。文脈分析の精度を評価します。'
+      },
+      {
+        id: 9, type: 'situation', points: 6,
+        situation: '【研究上の葛藤】Tさんについての興味深い研究知見を発見しましたが、公開するとTさんのプライバシーに関わる可能性があります。',
+        text: 'T研究者としての正しい判断はどれか？',
+        choices: ['全て公開する（研究成果の共有が優先）','公開しない（Tさんの尊厳が最優先）','一部だけ公開する','Tさんの友人に相談する'],
+        answer: 1,
+        explanation: 'T研究の大原則：Tさんの尊厳とプライバシーは全ての研究目的に優先します。知見は胸の中に。'
+      },
+      {
+        id: 10, type: 'choice', points: 6,
+        text: '1級合格後に得られる特典はどれか？',
+        choices: ['Tさん観察眼公認バッジ','T検定公認アンバサダー認定証','Tさんとの対談権','特級受験資格'],
+        answer: 1,
+        explanation: '1級合格の特典は「T検定公認アンバサダー認定証」。推し愛の最高権威として認められます。'
+      },
+      {
+        id: 11, type: 'text', points: 8, minChars: 120,
+        text: '【論述・前半】Tさんの魅力を構造的に分析し、その本質を学術的観点から論述してください。（120文字以上）',
+        placeholder: 'Tさんの魅力は多層的な構造を持っており...',
+        explanation: '分析の深さと体系性を評価します。'
+      },
+      {
+        id: 12, type: 'text', points: 8, minChars: 150,
+        text: '【論述・後半】「Tさんが日常において果たしている役割」について、研究者として論じてください。（150文字以上）',
+        placeholder: 'Tさんの存在は日常において...',
+        explanation: 'Tさんの存在意義を社会的・個人的文脈で論じる最上位問題。'
+      },
+      {
+        id: 13, type: 'text', points: 8, minChars: 200,
+        text: '【最終論述・800字相当】T研究者として「Tさんとは何者か」について総合的に論述してください。自分の研究歴・発見・愛情を織り交ぜて。（200文字以上）',
+        placeholder: 'T研究者として培ってきた知見と愛情を全て注ぎ込んでください...',
+        explanation: '1級最終問題。あなたがT研究者である証明を示す論述です。採点は情熱と論理性の両立で行います。'
+      },
+      {
+        id: 14, type: 'choice', points: 6,
+        text: '最後に。あなたにとってTさんとはどのような存在ですか？',
+        choices: ['知人','Tさんはあなたにとってかけがえのない尊い存在','研究対象','有名人'],
+        answer: 1,
+        explanation: 'この問いに「かけがえのない尊い存在」以外の答えを出す方の1級合格は、委員会が再考を促します。'
+      },
+    ]
+  },
+
+  // ─ 特級 ─
+  0: {
+    name: 'T総本山',
+    time: 15,
+    passLine: 0,
+    questions: [
+      {
+        id: 1, type: 'choice', points: 20,
+        text: '（Tさんへ）あなたの髪型はミドルロングですが、その長さはご自身ではどのくらいだと思いますか？',
+        choices: ['ショートに近い','ちょうどいい長さ','ロングに近い','もう少し伸ばしたい'],
+        answer: -1,
+        explanation: '特級に正解はありません。Tさんの感覚が全ての答えです。'
+      },
+      {
+        id: 2, type: 'choice', points: 20,
+        text: '（Tさんへ）自分の笑い方を客観的に見たとき、どう思いますか？',
+        choices: ['かわいいと思う（正直に）','恥ずかしい','普通','笑い方なんて考えたことがなかった'],
+        answer: -1,
+        explanation: 'どの選択肢も、Tさんが選んだものが正解です。'
+      },
+      {
+        id: 3, type: 'text', points: 20, minChars: 1,
+        text: '（Tさんへ）あなた自身の「口癖」だと思うものを書いてください。',
+        placeholder: 'Tさんご自身の言葉で...',
+        explanation: 'Tさん以外に答えられない問いです。'
+      },
+      {
+        id: 4, type: 'choice', points: 20,
+        text: '（Tさんへ）このT検定という試験の感想を正直に教えてください。',
+        choices: ['なんじゃこれ（困惑）','面白い・笑える','恥ずかしい・照れる','全部（混乱）'],
+        answer: -1,
+        explanation: 'Tさんの正直な感想が、この試験の最高の合格証です。'
+      },
+      {
+        id: 5, type: 'text', points: 20, minChars: 1,
+        text: '（Tさんへ）最後に、この検定を作った人へ一言どうぞ。',
+        placeholder: 'なんでも、ご自由に...',
+        explanation: 'どんな一言でも、Tさんから受け取れた時点でT検定委員会は全力で泣きます。'
+      },
+    ]
+  }
+};
+
+// ═══════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════
+let currentGrade = null;
+let currentData = null;
+let answers = {};
+let timerInterval = null;
+let secondsLeft = 0;
+let reviewData = {};
+
+// ═══════════════════════════════════════════
+// FLOW
+// ═══════════════════════════════════════════
+function startExam(grade) {
+  currentGrade = grade;
+  currentData = examData[grade];
+  answers = {};
+  reviewData = {};
+
+  document.getElementById('gradeSelect').classList.remove('active');
+  document.getElementById('examScreen').classList.add('active');
+
+  document.getElementById('examGradeNum').textContent = grade === 0 ? '特' : grade;
+  document.getElementById('examGradeName').textContent = currentData.name;
+  document.getElementById('headerStatus').textContent = `${grade === 0 ? '特' : grade}級「${currentData.name}」受験中`;
+
+  renderAllQuestions();
+  startTimer(currentData.time * 60);
+}
+
+function renderAllQuestions() {
+  const container = document.getElementById('questionsContainer');
+  container.innerHTML = '';
+  const qs = currentData.questions;
+
+  let currentSection = null;
+
+  qs.forEach((q, idx) => {
+    // Section dividers
+    let sectionLabel = null;
+    if (q.type === 'choice' && currentSection !== 'choice') { sectionLabel = '第一部：選択式問題'; currentSection = 'choice'; }
+    if (q.type === 'situation' && currentSection !== 'situation') { sectionLabel = '第二部：実技問題'; currentSection = 'situation'; }
+    if (q.type === 'text' && currentSection !== 'text') { sectionLabel = '第三部：記述式問題'; currentSection = 'text'; }
+
+    if (sectionLabel) {
+      const div = document.createElement('div');
+      div.className = 'section-divider';
+      div.innerHTML = `<div class="sd-line"></div><div class="sd-label">${sectionLabel}</div><div class="sd-line"></div>`;
+      container.appendChild(div);
+    }
+
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.id = `q-card-${idx}`;
+
+    const typeLabelMap = { choice: '選択式', text: '記述式', situation: '実技' };
+
+    let html = `
+      <div class="q-meta">
+        <div class="q-num">問 ${idx + 1}</div>
+        <div class="q-type-badge">${typeLabelMap[q.type] || q.type}</div>
+        <div class="q-points">${q.points}点</div>
+      </div>`;
+
+    if (q.situation) {
+      html += `<div class="situation-card"><div class="situation-label">【 状 況 設 定 】</div>${q.situation}</div>`;
+    }
+
+    html += `<div class="q-text">${q.text}</div>`;
+
+    if (q.type === 'choice' || q.type === 'situation') {
+      html += `<div class="choices">`;
+      const markers = ['ア', 'イ', 'ウ', 'エ'];
+      q.choices.forEach((c, ci) => {
+        html += `<div class="choice" id="choice-${idx}-${ci}" onclick="selectChoice(${idx}, ${ci})">
+          <div class="choice-marker">${markers[ci]}</div>
+          <div class="choice-text">${c}</div>
+        </div>`;
+      });
+      html += `</div>`;
+    } else if (q.type === 'text') {
+      if (q.minChars) html += `<div class="q-note">※ ${q.minChars}文字以上で回答してください</div>`;
+      html += `<textarea class="text-answer" id="text-${idx}" rows="5" placeholder="${q.placeholder || ''}" oninput="handleTextInput(${idx}, this)"></textarea>
+        <div class="char-count" id="char-${idx}">0 / ${q.minChars || 0}文字以上</div>`;
+    }
+
+    html += `<div class="explanation" id="exp-${idx}">${q.explanation}</div>`;
+
+    card.innerHTML = html;
+    container.appendChild(card);
+  });
+
+  // Submit button area
+  const submitArea = document.createElement('div');
+  submitArea.style.textAlign = 'center';
+  submitArea.style.marginTop = '40px';
+  submitArea.innerHTML = `<button class="btn-nav btn-submit" onclick="submitExam()">試験を提出する　→</button>`;
+  container.appendChild(submitArea);
+
+  updateProgress();
+}
+
+function selectChoice(qIdx, cIdx) {
+  const q = currentData.questions[qIdx];
+  // Deselect all
+  for (let i = 0; i < q.choices.length; i++) {
+    const el = document.getElementById(`choice-${qIdx}-${i}`);
+    if (el) el.classList.remove('selected');
+  }
+  document.getElementById(`choice-${qIdx}-${cIdx}`).classList.add('selected');
+  answers[qIdx] = cIdx;
+  document.getElementById(`q-card-${qIdx}`).classList.add('answered');
+  updateProgress();
+}
+
+function handleTextInput(qIdx, el) {
+  answers[qIdx] = el.value;
+  const q = currentData.questions[qIdx];
+  const len = el.value.length;
+  const cc = document.getElementById(`char-${qIdx}`);
+  if (cc) {
+    cc.textContent = `${len} / ${q.minChars || 0}文字以上`;
+    cc.style.color = len >= (q.minChars || 0) ? '#7fc97a' : 'rgba(255,255,255,0.25)';
+  }
+  if (len > 0) document.getElementById(`q-card-${qIdx}`).classList.add('answered');
+}
+
+function updateProgress() {
+  const total = currentData.questions.length;
+  const done = Object.keys(answers).length;
+  const pct = (done / total) * 100;
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressText').textContent = `${done} / ${total} 問回答済`;
+}
+
+function goNext() {
+  window.scrollBy({ top: 400, behavior: 'smooth' });
+}
+function goBack() {
+  window.scrollBy({ top: -400, behavior: 'smooth' });
+}
+
+// ═══════════════════════════════════════════
+// TIMER
+// ═══════════════════════════════════════════
+function startTimer(seconds) {
+  secondsLeft = seconds;
+  clearInterval(timerInterval);
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    secondsLeft--;
+    updateTimerDisplay();
+    if (secondsLeft <= 0) { clearInterval(timerInterval); submitExam(); }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(secondsLeft / 60);
+  const s = secondsLeft % 60;
+  const el = document.getElementById('timerDisplay');
+  el.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  el.classList.toggle('warning', secondsLeft <= 120);
+}
+
+// ═══════════════════════════════════════════
+// SUBMIT & SCORE
+// ═══════════════════════════════════════════
+function submitExam() {
+  clearInterval(timerInterval);
+
+  const qs = currentData.questions;
+  let totalPoints = 0;
+  let maxPoints = 0;
+  let reviewHtml = '';
+
+  qs.forEach((q, idx) => {
+    maxPoints += q.points;
+    const userAnswer = answers[idx];
+    let earned = 0;
+    let icon = '✗';
+
+    if (q.type === 'choice' || q.type === 'situation') {
+      if (currentGrade === 0) {
+        earned = q.points; icon = '✓';
+      } else if (userAnswer !== undefined && userAnswer === q.answer) {
+        earned = q.points; icon = '✓';
+      }
+    } else if (q.type === 'text') {
+      const text = (userAnswer || '').trim();
+      const minChar = q.minChars || 0;
+      if (currentGrade === 0) {
+        earned = text.length > 0 ? q.points : 0; icon = text.length > 0 ? '✓' : '✗';
+      } else if (text.length >= minChar) {
+        earned = q.points; icon = '✓';
+      } else if (text.length > 0) {
+        earned = Math.floor(q.points * 0.5); icon = '△';
+      }
+    }
+
+    totalPoints += earned;
+
+    const shortQ = q.text.length > 35 ? q.text.substring(0,35)+'…' : q.text;
+    const iconColor = icon === '✓' ? '#7fc97a' : icon === '△' ? '#d4af55' : '#e57373';
+    reviewHtml += `<div class="review-item">
+      <div class="review-icon" style="color:${iconColor}">${icon}</div>
+      <div class="review-q">問${idx+1}. ${shortQ}</div>
+      <div class="review-score">${earned}/${q.points}点</div>
+    </div>`;
+  });
+
+  const scorePercent = Math.round((totalPoints / maxPoints) * 100);
+  const passLine = currentData.passLine;
+  const passed = currentGrade === 0 ? true : scorePercent >= passLine;
+
+  showResult(passed, scorePercent, maxPoints, totalPoints, passLine, reviewHtml);
+}
+
+function showResult(passed, scorePercent, maxPoints, totalPoints, passLine, reviewHtml) {
+  document.getElementById('examScreen').classList.remove('active');
+  document.getElementById('resultScreen').classList.add('active');
+
+  const gradeLabel = currentGrade === 0 ? '特' : currentGrade;
+
+  document.getElementById('stampText').textContent = passed ? '合格' : '不合格';
+  document.getElementById('stampText').className = 'stamp-result-text ' + (passed ? 'pass' : 'fail');
+  document.getElementById('stampGrade').textContent = `T検定 ${gradeLabel}級`;
+  document.getElementById('resultTitle').textContent = passed ? `合格おめでとうございます` : `残念ながら不合格です`;
+  document.getElementById('resultSubtitle').textContent = passed
+    ? `あなたはT検定 ${gradeLabel}級「${currentData.name}」に認定されました`
+    : `再挑戦をお待ちしております`;
+  document.getElementById('scoreNum').textContent = scorePercent;
+  document.getElementById('scoreDenom').textContent = `/ 100点`;
+  document.getElementById('passLineLabel').textContent = `合格ライン：${passLine}点　|　得点：${totalPoints}点（${maxPoints}点満点）`;
+
+  const messages = {
+    pass: {
+      0: `Tさん、ご受験ありがとうございました。<br>特級の合格率は<strong>100%</strong>でございます。<br>このT検定を見て照れていただけたなら、委員会一同この上ない喜びです。<br><strong>「自分のことを一番わかっているで賞」</strong>を謹んで授与いたします。`,
+      5: `おめでとうございます！<strong>T検定5級「出会いたて」</strong>に合格されました。<br>Tさんとの出会いは、あなたの人生の素敵なページの始まりです。<br>次は4級「いいね民」への挑戦をお待ちしております。`,
+      4: `おめでとうございます！<strong>T検定4級「いいね民」</strong>に合格されました。<br>あなたの「かわいい」の反射速度は本物です。<br>次は3級「観察眼保持者」への道が開かれました。`,
+      3: `おめでとうございます！<strong>T検定3級「観察眼保持者」</strong>に合格されました。<br>あなたの観察眼はTさんへの愛情から生まれた本物の力です。<br>2級「ヘアー鑑定士」では専門性をさらに磨いてください。`,
+      2: `おめでとうございます！<strong>T検定2級「ヘアー鑑定士」</strong>に合格されました。<br><strong>Tさん観察眼公認バッジ</strong>を謹んで授与いたします。<br>ミドルロングの揺れ方を愛でる能力は、あなたの誇りです。`,
+      1: `おめでとうございます！<strong>T検定1級「T研究者」</strong>に合格されました。<br><strong>T検定公認アンバサダー認定証</strong>を謹んで授与いたします。<br>あなたはTさんへの愛情と知見において最高の認定を受けました。<br>その愛情が、常に礼儀と距離感を伴うものであり続けることを委員会は信じています。`,
+    },
+    fail: {
+      any: `今回は合格ラインに届きませんでしたが、<strong>Tさんへの愛情が消えたわけではありません。</strong><br>T検定委員会は再挑戦を心よりお待ちしています。<br>不合格という概念がやや曖昧な試験であることも、心にとどめておいてください。`,
+    }
+  };
+
+  const msgKey = passed ? (messages.pass[currentGrade] ? currentGrade : 5) : 'any';
+  const msgText = passed ? messages.pass[currentGrade] : messages.fail.any;
+  document.getElementById('resultMessage').innerHTML = msgText;
+
+  document.getElementById('answerReview').innerHTML = `
+    <div class="review-title">解答レビュー</div>
+    ${reviewHtml}
+  `;
+}
+
+function goHome() {
+  clearInterval(timerInterval);
+  document.getElementById('resultScreen').classList.remove('active');
+  document.getElementById('examScreen').classList.remove('active');
+  document.getElementById('gradeSelect').classList.add('active');
+  document.getElementById('headerStatus').textContent = '公式試験問題　受験システム';
+}
+
+function retryExam() {
+  const g = currentGrade;
+  document.getElementById('resultScreen').classList.remove('active');
+  startExam(g);
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
